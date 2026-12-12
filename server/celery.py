@@ -16,3 +16,7 @@ app.conf.task_queues = (
     Queue(name=CeleryQueue.BROWSER_SCRAPING_QUEUE),
     Queue(name=CeleryQueue.REQUEST_SCRAPING_QUEUE),
 )
+
+app.conf.broker_transport_options = {
+    "unacked_restore_limit": 1000,
+}
