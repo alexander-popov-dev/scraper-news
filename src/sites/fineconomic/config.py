@@ -1,4 +1,4 @@
-from core.clients.request.curlcffi import CurlCffiClient
+from src.core.clients.request.curlcffi import CurlCffiClient
 from src.core.factories.dto import NewsScrapingConfigDTO, ScrapingConfigsDTO
 from src.core.pagination.pagination import PagePagination
 from src.core.repositories.django_orm.repositories import ArticleRepository
