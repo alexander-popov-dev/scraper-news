@@ -57,7 +57,7 @@ class NewsController:
             for url in self._pagination:
                 logger.info(f"Fetching news from {url}")
 
-                response_dto = scraper.run(url=url)
+                response_dto = scraper.run(url=url, proxy=self._proxy)
 
                 self._repository.save_raw_response_data(
                     response_dto=response_dto,
