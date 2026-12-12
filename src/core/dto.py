@@ -17,7 +17,7 @@ class RequestDTO:
     cookies: Optional[Any] = None
     proxy: Optional[str] = None
     attempts: Optional[int] = None
-    timeout: Optional[int] = None
+    timeout: Optional[int] = 30
     delay: Optional[int] = None
     allow_status_codes: Optional[list[int]] = None
     verify: bool = True
