@@ -5,7 +5,7 @@ from src.core.dto import RequestDTO, ResponseDTO
 
 class NewsScraper(BaseScraper):
     @retry(retries=3, delay=10)
-    def run(self, url: str) -> ResponseDTO:
+    def run(self, url: str, proxy: str | None = None) -> ResponseDTO:
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -13,7 +13,7 @@ class NewsScraper(BaseScraper):
                 "Chrome/144.0.0.0 Safari/537.36"
             )
         }
-        request_dto = RequestDTO(method="GET", url=url, headers=headers, timeout=30)
+        request_dto = RequestDTO(method="GET", url=url, headers=headers, proxy=proxy)
         response_dto = self._client.fetch(request_dto=request_dto)
 
         return response_dto
