@@ -3,7 +3,7 @@ version: '3.8'
 services:
 
   news-scraper-redis:
-    image: redis:6.0.17-alpine
+    image: redis:7-alpine
     container_name: news-scraper-redis
     command: --port 6379 --save 60 1 --loglevel warning --requirepass ${REDIS_PASS} &
     restart: always
