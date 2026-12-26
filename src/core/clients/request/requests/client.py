@@ -13,16 +13,11 @@ logger = logging.getLogger(__name__)
 class RequestsClient(BaseRequestClient):
     def __init__(
         self,
-        proxy: str | dict | None = None,
-        verify: bool = True,
     ) -> None:
-        self._proxy = proxy
-        self._verify = verify
         self._session: Optional[Session] = None
 
     def start(self):
         self._session = requests.Session()
-        self._session.verify = self._verify
         logger.info("Requests session successfully started")
 
     def close(self):

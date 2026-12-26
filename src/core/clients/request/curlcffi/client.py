@@ -11,20 +11,11 @@ logger = logging.getLogger(__name__)
 
 
 class CurlCffiClient(BaseRequestClient):
-    def __init__(
-        self,
-        proxy: str | dict | None = None,
-        verify: bool = True,
-        impersonate: str = "chrome",
-    ) -> None:
-        self._proxy = proxy
-        self._verify = verify
-        self._impersonate = impersonate
+    def __init__(self) -> None:
         self._session: Optional[Session] = None
 
     def start(self):
-        self._session = curl_cffi.Session(impersonate=self._impersonate)
-        self._session.verify = self._verify
+        self._session = curl_cffi.Session()
         logger.info("Requests session successfully started")
 
     def close(self):
