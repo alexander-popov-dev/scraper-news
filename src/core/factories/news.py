@@ -37,4 +37,5 @@ class NewsControllerFactory:
             timezone=self._site_dto.timezone,
             site_id=self._site_dto.id,
             session_id=self._session_id,
+            proxy=self._site_dto.proxy,
         )
