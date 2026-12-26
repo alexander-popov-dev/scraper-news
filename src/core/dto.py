@@ -21,6 +21,7 @@ class RequestDTO:
     delay: Optional[int] = None
     allow_status_codes: Optional[list[int]] = None
     verify: bool = True
+    impersonate: str = "chrome"
 
 
 @dataclass
