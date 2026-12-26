@@ -1,4 +1,4 @@
-from src.core.clients.request.requests.client import RequestsClient
+from src.core.clients.request.curlcffi import CurlCffiClient
 from src.core.factories.dto import NewsScrapingConfigDTO, ScrapingConfigsDTO
 from src.core.pagination.pagination import PagePagination
 from src.core.repositories.django_orm.repositories import ArticleRepository
@@ -10,7 +10,7 @@ SCRAPING_CONFIGS = ScrapingConfigsDTO(
     news=NewsScrapingConfigDTO(
         scraper=NewsScraper,
         parser=NewsParser,
-        client=RequestsClient,
+        client=CurlCffiClient,
         repository=ArticleRepository,
         pagination=PagePagination,
     )
